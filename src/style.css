@@ -1,0 +1,264 @@
+:root {
+  --color-gold: #d6ae46;
+  --color-positive: #00c700;
+  --color-negative: #ff6164;
+}
+
+/* Utilities */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.list-unstyled {
+  padding-inline-start: 0;
+  list-style-type: "";
+}
+
+/* Defaults */
+
+body {
+  font-size: 16px;
+  font-family: "Nunito", Verdana, Geneva, Tahoma, sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--color-gold);
+  background: black;
+  margin: 0;
+
+  position: relative;
+  background: repeating-linear-gradient(
+    90deg,
+    #940b0e,
+    #d5161f 11px,
+    #940b0e,
+    #4b0607 35px,
+    #4b0607 40px,
+    #940b0e 50px
+  );
+  background-attachment: fixed;
+
+  &::after {
+    content: "";
+    background: black;
+    background-attachment: fixed;
+    mask-image: radial-gradient(circle, #0005, black);
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: -1;
+  }
+
+  h1 {
+    color: white;
+    text-align: center;
+    font-size: 3rem;
+  }
+}
+
+/* Navigation */
+
+.nav {
+  background: black;
+  height: 50px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.nav-brand {
+  color: var(--gold);
+  font-size: 1.5rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Movie */
+
+#movies-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.movie {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Movie Cover */
+
+.movie__cover-image-wrapper {
+  border-radius: 0 10px 10px 0;
+  background: #eeeeee;
+  border: 1px solid #5c5c5c;
+  border-left-width: 0;
+  position: relative;
+  aspect-ratio: 27/38;
+  padding: 5px 5px 5px 0;
+  box-shadow: 0 0 15px 5px #000a;
+  width: 80%;
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 10px;
+    background: linear-gradient(90deg, #fff0, #fff5, #fff0);
+  }
+}
+
+.movie__cover-image {
+  display: block;
+  border-radius: 0 10px 10px 0;
+  border: 1px solid #d1d1d1;
+  border-left-width: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  overflow: hidden;
+}
+
+/* Movie Details */
+
+.movie__details-wrapper {
+  display: flex;
+  height: 100%;
+  margin-top: 0.75rem;
+}
+
+.movie__details-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  background: black;
+  padding: 1rem;
+  border: 5px ridge hsl(from var(--color-gold) h s calc(l * 0.5));
+}
+
+.movie__title {
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Votes */
+
+.vote-container {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.vote__btn {
+  background: transparent;
+  color: #ddd;
+  padding: 0.5rem 1rem;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+  box-shadow: inset 0 0 5px 1px hsla(from currentColor h s l/0.5);
+
+  &[data-selected="true"] {
+    &.vote__btn-positive {
+      color: var(--color-positive);
+
+      .vote__btn-icon {
+        animation: 0.8s ease-in-out alternate both thumbsUp;
+      }
+    }
+
+    &.vote__btn-negative {
+      color: var(--color-negative);
+
+      .vote__btn-icon {
+        animation: 0.8s ease-in-out alternate both thumbsDown;
+      }
+    }
+  }
+
+  &:hover {
+    background: #111;
+  }
+}
+
+.vote__btn-icon {
+  font-size: 1.25rem;
+  margin-right: 1ch;
+  stroke: black;
+  stroke-width: 10px;
+}
+
+/* Animations */
+@keyframes thumbsUp {
+  0% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: rotate(15deg);
+  }
+
+  50% {
+    transform: rotate(30deg) scale(1.5) translate(2px);
+  }
+
+  70% {
+    transform: rotate(-35deg) scale(2) translateY(-2px);
+  }
+
+  90% {
+    transform: rotate(15deg) scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes thumbsDown {
+  0% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: rotate(-15deg);
+  }
+
+  50% {
+    transform: rotate(-30deg) scale(1.5) translate(2px, -2px);
+  }
+
+  70% {
+    transform: rotate(35deg) scale(2) translateY(2px);
+  }
+
+  90% {
+    transform: rotate(-15deg) scale(1.25);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "title": "The Lord of the Rings: The Return of the King",
+    "cover_url": "images/sample-covers/the-lord-of-the-rings-the-return-of-the-king.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Pulp Fiction",
+    "cover_url": "images/sample-covers/pulp-fiction.jpg"
+  },
+  {
+    "id": 3,
+    "title": "12 Angry Men",
+    "cover_url": "images/sample-covers/12-angry-men.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Forrest Gump",
+    "cover_url": "images/sample-covers/forrest-gump.jpg"
+  },
+  {
+    "id": 5,
+    "title": "The Matrix",
+    "cover_url": "images/sample-covers/the-matrix.jpg"
+  },
+  {
+    "id": 6,
+    "title": "GoodFellas",
+    "cover_url": "images/sample-covers/goodfellas.jpg"
+  },
+  {
+    "id": 7,
+    "title": "It's a Wonderful Life",
+    "cover_url": "images/sample-covers/it's-a-wonderful-life.jpg"
+  },
+  {
+    "id": 8,
+    "title": "Saving Private Ryan",
+    "cover_url": "images/sample-covers/saving-private-ryan.jpg"
+  },
+  {
+    "id": 9,
+    "title": "Back to the Future",
+    "cover_url": "images/sample-covers/back-to-the-future.jpg"
+  },
+  {
+    "id": 10,
+    "title": "Star Wars: Episode IV - A New Hope",
+    "cover_url": "images/sample-covers/star-wars-a-new-hope.jpg"
+  },
+  {
+    "id": 11,
+    "title": "Spirited Away",
+    "cover_url": "images/sample-covers/spirited-away.jpg"
+  },
+  {
+    "id": 12,
+    "title": "Spider-Man: Across the Spider-Verse",
+    "cover_url": "images/sample-covers/spider-man-across-the-spider-verse.jpg"
+  }
+]
