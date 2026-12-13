@@ -9,6 +9,9 @@ const APPLICATION = (function () {
   };
 
   return {
+    /**
+     * Create movie objects and store them into local state
+     */
     initialize: async function () {
       await getMovies().then((data) => {
         data.movies.forEach((movie) => {
@@ -20,6 +23,12 @@ const APPLICATION = (function () {
       state.movies.forEach((movie) => fragment.appendChild(movie.container));
       document.getElementById("movies-wrapper").appendChild(fragment);
     },
+
+    /**
+     * Using passed button element, determine which movie object it belongs to and update it
+     *
+     * @param {HTMLElement} voteBtn - the vote button that was clicked
+     */
     vote: async function (voteBtn) {
       // Find movie object that the button belongs to
       const movieID = voteBtn.closest(".movie").dataset.id;

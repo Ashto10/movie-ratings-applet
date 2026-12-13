@@ -25,6 +25,12 @@ export class Movie {
     this.negativeScoreEl = negativeScoreEl;
   }
 
+  /**
+   * Given the value of the clicked button, return what the end result would be
+   *
+   * @param {*} valueOfClickedBtn
+   * @returns
+   */
   getVoteAction(valueOfClickedBtn) {
     let action;
 
@@ -44,6 +50,12 @@ export class Movie {
     return action;
   }
 
+  /**
+   * Given the value of the clicked button, update vote button states
+   *
+   * @param {*} valueOfClickedBtn
+   * @param {*} action
+   */
   updateVoteState(valueOfClickedBtn, action) {
     this.voteState = "neutral";
 
@@ -56,12 +68,22 @@ export class Movie {
     this.negativeBtn.dataset.selected = this.voteState === "negative";
   }
 
+  /**
+   * Update the instance's vote values
+   *
+   * @param {object} votes
+   */
   updateVoteCounts(votes) {
     this.votes = votes;
     this.positiveScoreEl.innerHTML = this.votes.positive;
     this.negativeScoreEl.innerHTML = this.votes.negative;
   }
 
+  /**
+   * Create the movie's representative HTML elemet
+   *
+   * @returns {HTMLElement}
+   */
   createMovieElement() {
     // Cover Image
     const coverImageWrapper = buildElement("div", "movie__cover-image-wrapper");

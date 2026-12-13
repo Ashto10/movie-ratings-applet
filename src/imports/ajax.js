@@ -1,5 +1,11 @@
 const baseURL = "http://localhost:8080/_server";
 
+/**
+ * Prepares an object to be sent as POST body
+ *
+ * @param {object} obj key/value pairs to encode
+ * @returns {string}
+ */
 function convertObjToBody(obj) {
   let formData = "";
   for (const key in obj) {
@@ -9,6 +15,14 @@ function convertObjToBody(obj) {
   return formData;
 }
 
+/**
+ * Query the provided path and return server response
+ *
+ * @param {string} method - connection type, GET vs POST
+ * @param {string} relativePath - additional path string to append to base server url
+ * @param {obj} body - contents to pass as part of send function
+ * @returns { Promise }
+ */
 const connectToServer = (method, relativePath, body = null) => {
   return new Promise((resolve, reject) => {
     var xhr = new XMLHttpRequest();
